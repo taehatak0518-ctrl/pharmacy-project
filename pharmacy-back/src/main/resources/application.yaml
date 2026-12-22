@@ -13,3 +13,12 @@ spring:
       hibernate:
         show_sql: true
         format_sql: true
+kakao:
+  rest:
+    api:
+      key: ${KAKAO_REST_API_KEY}
+
+#  우리 프로젝트의 로그 레벨
+logging:
+  level:
+    com.my.pharmacy_back: debug
