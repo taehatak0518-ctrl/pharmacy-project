@@ -3,15 +3,17 @@ import { Search } from 'lucide-react'
 import PharmacyCard from '@/components/PharmacyCard'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
-import { samplePharmacies } from '@/data/sampleData'
+// import { samplePharmacies } from '@/data/sampleData'
 import type { Pharmacy } from '@/types/pharmacy'
+import { fetchPharmacies } from '@/api/pharmacy-api'
 function Home() {
-  return (
-    const [address, setAddress] = useState('')
+  // 카카오 주소검색으로 받은 결과
+  const [address, setAddress] = useState('')
   const [pharmacies, setPharmacies] = useState<Pharmacy[]>([])
 
-  const handleSearch = () => {
-    setPharmacies(samplePharmacies)
+  const handleSearch = async () => {
+    const result = await fetchPharmacies(address)
+    setPharmacies(result)
   }
 
   function handleAddressClick() {
@@ -23,6 +25,7 @@ function Home() {
     postcode.open()
   }
 
+  return (
     <div className="mx-auto max-w-3xl space-y-6 p-6">
       <h1 className="text-2xl font-bold">Pharmacy Recommendation</h1>
       <p>주소를 입력하시면 가까운 약국을 최대 3곳 추천드립니다.</p>
@@ -34,7 +37,7 @@ function Home() {
           placeholder="클릭해서 주소를 검색하세요."
           readOnly
         />
-        <Button onClick={handleSearch}>
+        <Button onClick={handleSearch} disabled={address === ''}>
           <Search />
           검색
         </Button>
